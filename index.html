@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <title>Chronomètre</title>
+  <style>
+    :root {
+      --bg-black: #000000;
+      --text-white: #ffffff;
+      --text-muted: #8e8e93;
+      --border-gray: #2c2c2e;
+
+      /* Couleurs des boutons iOS */
+      --btn-lap-bg: #1c1c1e;
+      --btn-lap-text: #ffffff;
+      --btn-lap-disabled-bg: #141414;
+      --btn-lap-disabled-text: #48484a;
+
+      --btn-start-bg: #082a11;
+      --btn-start-text: #30d158;
+
+      --btn-stop-bg: #320e0b;
+      --btn-stop-text: #ff453a;
+
+      /* Couleurs records tours */
+      --lap-best: #30d158;
+      --lap-worst: #ff453a;
+
+      /* Barre inférieure */
+      --accent-orange: #ff9f0a;
+      --pill-bg: rgba(28, 28, 30, 0.78);
+      --pill-border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 430px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding: env(safe-area-inset-top, 16px) 18px env(safe-area-inset-bottom, 16px) 18px;
+    }
+
+    /* Affichage principal du temps */
+    .timer-display-wrapper {
+      flex: 0 0 38%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 24px;
+    }
+
+    .timer-display {
+      font-size: clamp(4.2rem, 19vw, 5.4rem);
+      font-weight: 200;
+      letter-spacing: -2px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      text-align: center;
+    }
+
+    /* Zone des boutons et points de pagination */
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px 18px 4px;
+      border-bottom: 0.5px solid var(--border-gray);
+    }
+
+    .circle-btn {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: none;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: opacity 0.12s ease, transform 0.08s ease;
+    }
+
+    /* Double anneau intérieur typique d'iOS */
+    .circle-btn::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      border: 2px solid var(--bg-black);
+      pointer-events: none;
+    }
+
+    .circle-btn:active:not(:disabled) {
+      opacity: 0.65;
+    }
+
+    .btn-lap {
+      background-color: var(--btn-lap-bg);
+      color: var(--btn-lap-text);
+    }
+
+    .btn-lap:disabled {
+      background-color: var(--btn-lap-disabled-bg);
+      color: var(--btn-lap-disabled-text);
+      cursor: default;
+    }
+
+    .btn-start {
+      background-color: var(--btn-start-bg);
+      color: var(--btn-start-text);
+    }
+
+    .btn-stop {
+      background-color: var(--btn-stop-bg);
+      color: var(--btn-stop-text);
+    }
+
+    /* Indicateurs de page centraux */
+    .page-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #3a3a3c;
+    }
+
+    .dot.active {
+      background-color: var(--text-white);
+    }
+
+    /* Liste des tours */
+    .laps-container {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 92px;
+      scrollbar-width: none;
+    }
+
+    .laps-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .lap-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 4px;
+      border-bottom: 0.5px solid var(--border-gray);
+      font-size: 17px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lap-item.best {
+      color: var(--lap-best);
+    }
+
+    .lap-item.worst {
+      color: var(--lap-worst);
+    }
+
+    /* Barre de navigation inférieure flottante */
+    .bottom-nav-wrapper {
+      position: absolute;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .bottom-pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 0.5px solid var(--pill-border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      color: var(--text-white);
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--accent-orange);
+    }
+
+    .nav-tab svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-container">
+    <!-- Temps principal -->
+    <section class="timer-display-wrapper">
+      <div id="display" class="timer-display">00:00,00</div>
+    </section>
+
+    <!-- Boutons Tour / Démarrer -->
+    <section class="controls-row">
+      <button id="lapBtn" class="circle-btn btn-lap" disabled>Tour</button>
+
+      <div class="page-dots" aria-hidden="true">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+      </div>
+
+      <button id="startStopBtn" class="circle-btn btn-start">Démarrer</button>
+    </section>
+
+    <!-- Liste des tours -->
+    <section id="lapsList" class="laps-container" aria-label="Liste des tours"></section>
+
+    <!-- Barre inférieure flottante -->
+    <nav class="bottom-nav-wrapper" aria-label="Navigation">
+      <div class="bottom-pill">
+        <div class="nav-tab">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"></path>
+          </svg>
+          <span>Horloge</span>
+        </div>
+
+        <div class="nav-tab">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="13" r="8"></circle>
+            <path d="M12 9v4l2.5 2.5M5 3L2 6M22 6l-3-3"></path>
+          </svg>
+          <span>Alarmes</span>
+        </div>
+
+        <div class="nav-tab active">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="13" r="8"></circle>
+            <path d="M12 9v4M10 2h4M18.5 6.5l1.5-1.5"></path>
+          </svg>
+          <span>Chronomètre</span>
+        </div>
+
+        <div class="nav-tab">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3 3"></path>
+          </svg>
+          <span>Minuteurs</span>
+        </div>
+      </div>
+    </nav>
+  </main>
+
+  <script>
+    const displayEl = document.getElementById('display');
+    const startStopBtn = document.getElementById('startStopBtn');
+    const lapBtn = document.getElementById('lapBtn');
+    const lapsListEl = document.getElementById('lapsList');
+
+    let isRunning = false;
+    let startTime = 0;
+    let elapsedBeforeStart = 0;
+    let lastLapTotalTime = 0;
+    let laps = [];
+    let animationFrameId = null;
+
+    function formatTime(ms) {
+      const totalCentiseconds = Math.floor(ms / 10);
+      const centiseconds = totalCentiseconds % 100;
+      const totalSeconds = Math.floor(totalCentiseconds / 100);
+      const seconds = totalSeconds % 60;
+      const minutes = Math.floor(totalSeconds / 60);
+
+      const mm = String(minutes).padStart(2, '0');
+      const ss = String(seconds).padStart(2, '0');
+      const cc = String(centiseconds).padStart(2, '0');
+
+      return `${mm}:${ss},${cc}`;
+    }
+
+    function getCurrentElapsed() {
+      if (!isRunning) return elapsedBeforeStart;
+      return elapsedBeforeStart + (performance.now() - startTime);
+    }
+
+    function updateLoop() {
+      const currentTotal = getCurrentElapsed();
+      displayEl.textContent = formatTime(currentTotal);
+
+      if (laps.length > 0 && isRunning) {
+        const currentLapTime = currentTotal - lastLapTotalTime;
+        const firstRowTime = lapsListEl.querySelector('.lap-item .lap-time');
+        if (firstRowTime) {
+          firstRowTime.textContent = formatTime(currentLapTime);
+        }
+      }
+
+      if (isRunning) {
+        animationFrameId = requestAnimationFrame(updateLoop);
+      }
+    }
+
+    function renderLaps() {
+      lapsListEl.innerHTML = '';
+      if (!isRunning && elapsedBeforeStart === 0 && laps.length === 0) return;
+
+      const currentTotal = getCurrentElapsed();
+      const activeLapDuration = currentTotal - lastLapTotalTime;
+
+      let minDuration = Infinity;
+      let maxDuration = -Infinity;
+
+      if (laps.length >= 2) {
+        laps.forEach(lap => {
+          if (lap.duration < minDuration) minDuration = lap.duration;
+          if (lap.duration > maxDuration) maxDuration = lap.duration;
+        });
+      }
+
+      const currentRow = document.createElement('div');
+      currentRow.className = 'lap-item';
+      currentRow.innerHTML = `<span>Tour ${laps.length + 1}</span><span class="lap-time">${formatTime(activeLapDuration)}</span>`;
+      lapsListEl.appendChild(currentRow);
+
+      for (let i = laps.length - 1; i >= 0; i--) {
+        const lap = laps[i];
+        const row = document.createElement('div');
+        row.className = 'lap-item';
+
+        if (laps.length >= 2) {
+          if (lap.duration === minDuration) row.classList.add('best');
+          else if (lap.duration === maxDuration) row.classList.add('worst');
+        }
+
+        row.innerHTML = `<span>Tour ${lap.number}</span><span>${formatTime(lap.duration)}</span>`;
+        lapsListEl.appendChild(row);
+      }
+    }
+
+    startStopBtn.addEventListener('click', () => {
+      if (!isRunning) {
+        isRunning = true;
+        startTime = performance.now();
+
+        startStopBtn.textContent = 'Arrêter';
+        startStopBtn.classList.remove('btn-start');
+        startStopBtn.classList.add('btn-stop');
+
+        lapBtn.disabled = false;
+        lapBtn.textContent = 'Tour';
+
+        renderLaps();
+        animationFrameId = requestAnimationFrame(updateLoop);
+      } else {
+        elapsedBeforeStart += performance.now() - startTime;
+        isRunning = false;
+        cancelAnimationFrame(animationFrameId);
+
+        displayEl.textContent = formatTime(elapsedBeforeStart);
+
+        startStopBtn.textContent = 'Démarrer';
+        startStopBtn.classList.remove('btn-stop');
+        startStopBtn.classList.add('btn-start');
+
+        lapBtn.textContent = 'Effacer';
+        renderLaps();
+      }
+    });
+
+    lapBtn.addEventListener('click', () => {
+      if (isRunning) {
+        const currentTotal = getCurrentElapsed();
+        const duration = currentTotal - lastLapTotalTime;
+        laps.push({
+          number: laps.length + 1,
+          duration: duration
+        });
+        lastLapTotalTime = currentTotal;
+        renderLaps();
+      } else {
+        elapsedBeforeStart = 0;
+        lastLapTotalTime = 0;
+        laps = [];
+        displayEl.textContent = '00:00,00';
+        lapsListEl.innerHTML = '';
+
+        lapBtn.textContent = 'Tour';
+        lapBtn.disabled = true;
+      }
+    });
+  </script>
+</body>
+</html>
