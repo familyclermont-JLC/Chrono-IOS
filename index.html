@@ -61,21 +61,22 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      padding: env(safe-area-inset-top, 12px) 16px env(safe-area-inset-bottom, 12px) 16px;
+      padding: env(safe-area-inset-top, 12px) 16px env(safe-area-inset-bottom, 0px) 16px;
     }
 
-    /* Affichage principal du temps - plus grand et plus fin */
+    /* 1 & 2 - Affichage principal légèrement plus haut pour descendre les boutons d'un demi-centimètre (~20px) */
     .timer-display-wrapper {
-      flex: 0 0 42%;
+      flex: 0 0 calc(42% + 20px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding-top: 10px;
+      padding-top: 8px;
     }
 
+    /* 1 - Trait plus gros pour les chiffres du chrono */
     .timer-display {
       font-size: clamp(4.8rem, 21.5vw, 5.85rem);
-      font-weight: 100;
+      font-weight: 200;
       letter-spacing: -1.5px;
       font-variant-numeric: tabular-nums;
       line-height: 1;
@@ -154,7 +155,7 @@
     .laps-container {
       flex: 1;
       overflow-y: auto;
-      padding-bottom: 96px;
+      padding-bottom: 84px;
       scrollbar-width: none;
     }
 
@@ -180,10 +181,10 @@
       color: var(--lap-worst);
     }
 
-    /* Barre de navigation inférieure flottante (style iOS 26) */
+    /* 3 - Barre de navigation inférieure baissée d'un demi-centimètre */
     .bottom-nav-wrapper {
       position: absolute;
-      bottom: max(14px, env(safe-area-inset-bottom));
+      bottom: max(4px, calc(env(safe-area-inset-bottom) - 14px));
       left: 0;
       right: 0;
       display: flex;
@@ -260,51 +261,50 @@
     <!-- Liste des tours -->
     <section id="lapsList" class="laps-container" aria-label="Liste des tours"></section>
 
-    <!-- Barre inférieure flottante fidèle à iOS -->
+    <!-- 4 - Barre inférieure flottante avec pictogrammes SF Symbols fidèles à Apple -->
     <nav class="bottom-nav-wrapper" aria-label="Navigation">
       <div class="bottom-pill">
-        <!-- Horloges (Globe terrestre) -->
+        <!-- Horloges (SF Symbol: globe) -->
         <div class="nav-tab">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9.2"></circle>
-            <ellipse cx="12" cy="12" rx="4.2" ry="9.2"></ellipse>
-            <line x1="2.8" y1="12" x2="21.2" y2="12"></line>
-            <path d="M4.2 7.5h15.6"></path>
-            <path d="M4.2 16.5h15.6"></path>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9"></circle>
+            <ellipse cx="12" cy="12" rx="4.2" ry="9"></ellipse>
+            <path d="M3.5 9.2h17M3.5 14.8h17"></path>
           </svg>
           <span>Horloges</span>
         </div>
 
-        <!-- Alarmes (Réveil plein) -->
+        <!-- Alarmes (SF Symbol: alarm.fill) -->
         <div class="nav-tab">
           <svg viewBox="0 0 24 24">
-            <path d="M5.2 3.3a3 3 0 0 0-3.4 3.4l3.4-3.4zm13.6 0a3 3 0 0 1 3.4 3.4l-3.4-3.4z" fill="currentColor"></path>
-            <circle cx="12" cy="13" r="8.2" fill="currentColor"></circle>
-            <path d="M12 8.8v4.4l2.8 1.6" stroke="#1e1e20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
-            <path d="M6.8 19.6l-1.3 1.6M17.2 19.6l1.3 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            <path d="M5.6 2.8a3.4 3.4 0 0 0-3.8 3.8l3.8-3.8zm12.8 0a3.4 3.4 0 0 1 3.8 3.8l-3.8-3.8z" fill="currentColor"></path>
+            <circle cx="12" cy="13.2" r="8" fill="currentColor"></circle>
+            <path d="M12 8.8v4.5l3 1.8" stroke="#222224" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+            <path d="M6.8 19.7l-1.5 1.8M17.2 19.7l1.5 1.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path>
           </svg>
           <span>Alarmes</span>
         </div>
 
-        <!-- Chronomètre (Chrono plein orange) -->
+        <!-- Chronomètre (SF Symbol: stopwatch.fill) -->
         <div class="nav-tab active">
           <svg viewBox="0 0 24 24">
-            <rect x="9.5" y="1.8" width="5" height="1.8" rx="0.9" fill="currentColor"></rect>
-            <rect x="11.2" y="3.2" width="1.6" height="2" fill="currentColor"></rect>
-            <path d="M17.8 5.2l1.6 1.6-1.2 1.2-1.6-1.6z" fill="currentColor"></path>
-            <circle cx="12" cy="13.5" r="8.2" fill="currentColor"></circle>
-            <path d="M12 13.5V8.6" stroke="#222224" stroke-width="1.9" stroke-linecap="round"></path>
-            <circle cx="12" cy="13.5" r="1.2" fill="#222224"></circle>
+            <rect x="9.3" y="1.8" width="5.4" height="1.8" rx="0.9" fill="currentColor"></rect>
+            <rect x="11.1" y="3.3" width="1.8" height="2.2" fill="currentColor"></rect>
+            <path d="M17.6 5.4l1.7 1.7-1.3 1.3-1.7-1.7z" fill="currentColor"></path>
+            <circle cx="12" cy="13.6" r="8" fill="currentColor"></circle>
+            <path d="M12 13.6V8.5" stroke="#2b2b2e" stroke-width="2" stroke-linecap="round"></path>
+            <circle cx="12" cy="13.6" r="1.2" fill="#2b2b2e"></circle>
           </svg>
           <span>Chronomètre</span>
         </div>
 
-        <!-- Minuteurs (Cadran ouvert avec flèche) -->
+        <!-- Minuteurs (SF Symbol: timer) -->
         <div class="nav-tab">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3.2A8.8 8.8 0 1 1 3.5 14"></path>
-            <path d="M3.2 10.2l.4 3.8 3.6-1.1"></path>
-            <path d="M12 7.5v5l3.2 2"></path>
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="13" r="8.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-dasharray="43 8.5" stroke-dashoffset="-4"></circle>
+            <path d="M4.2 8.2l.4 3.4 3.2-1.1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M12 8.2v5l3.2 2" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"></path>
+            <rect x="9.6" y="1.8" width="4.8" height="1.7" rx="0.85" fill="currentColor"></rect>
           </svg>
           <span>Minuteurs</span>
         </div>
