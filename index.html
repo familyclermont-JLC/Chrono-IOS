@@ -264,47 +264,46 @@
     <!-- 4 - Barre inférieure flottante avec pictogrammes SF Symbols fidèles à Apple -->
     <nav class="bottom-nav-wrapper" aria-label="Navigation">
       <div class="bottom-pill">
-        <!-- Horloges (SF Symbol: globe) -->
+        <!-- Horloges (globe) -->
         <div class="nav-tab">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <circle cx="12" cy="12" r="9"></circle>
-            <ellipse cx="12" cy="12" rx="4.2" ry="9"></ellipse>
-            <path d="M3.5 9.2h17M3.5 14.8h17"></path>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9.15"></circle>
+            <path d="M12 2.85c2.35 2.45 3.55 5.52 3.55 9.15S14.35 18.7 12 21.15C9.65 18.7 8.45 15.63 8.45 12S9.65 5.3 12 2.85Z"></path>
+            <path d="M3.15 9h17.7M3.15 15h17.7"></path>
           </svg>
           <span>Horloges</span>
         </div>
 
-        <!-- Alarmes (SF Symbol: alarm.fill) -->
+        <!-- Alarmes (alarm.fill) -->
         <div class="nav-tab">
-          <svg viewBox="0 0 24 24">
-            <path d="M5.6 2.8a3.4 3.4 0 0 0-3.8 3.8l3.8-3.8zm12.8 0a3.4 3.4 0 0 1 3.8 3.8l-3.8-3.8z" fill="currentColor"></path>
-            <circle cx="12" cy="13.2" r="8" fill="currentColor"></circle>
-            <path d="M12 8.8v4.5l3 1.8" stroke="#222224" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
-            <path d="M6.8 19.7l-1.5 1.8M17.2 19.7l1.5 1.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5.05 5.55 2.9 7.7a3.55 3.55 0 0 1 5.02-5.02L5.05 5.55ZM18.95 5.55 21.1 7.7a3.55 3.55 0 0 0-5.02-5.02l2.87 2.87Z" fill="currentColor"></path>
+            <path d="M12 5.1a8.05 8.05 0 0 0-6.82 12.32l-1.42 2.02a.9.9 0 0 0 .74 1.42h2.1l1.18-1.67a8 8 0 0 0 8.44 0l1.18 1.67h2.1a.9.9 0 0 0 .74-1.42l-1.42-2.02A8.05 8.05 0 0 0 12 5.1Z" fill="currentColor"></path>
+            <path d="M12 8.8v4.25l2.75 1.65" fill="none" stroke="#000000" stroke-opacity=".78" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
           <span>Alarmes</span>
         </div>
 
-        <!-- Chronomètre (SF Symbol: stopwatch.fill) -->
+        <!-- Chronomètre (stopwatch.fill) -->
         <div class="nav-tab active">
-          <svg viewBox="0 0 24 24">
-            <rect x="9.3" y="1.8" width="5.4" height="1.8" rx="0.9" fill="currentColor"></rect>
-            <rect x="11.1" y="3.3" width="1.8" height="2.2" fill="currentColor"></rect>
-            <path d="M17.6 5.4l1.7 1.7-1.3 1.3-1.7-1.7z" fill="currentColor"></path>
-            <circle cx="12" cy="13.6" r="8" fill="currentColor"></circle>
-            <path d="M12 13.6V8.5" stroke="#2b2b2e" stroke-width="2" stroke-linecap="round"></path>
-            <circle cx="12" cy="13.6" r="1.2" fill="#2b2b2e"></circle>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9.15 1.9h5.7a.85.85 0 0 1 .85.85v1.1a.85.85 0 0 1-.85.85h-5.7a.85.85 0 0 1-.85-.85v-1.1a.85.85 0 0 1 .85-.85Z" fill="currentColor"></path>
+            <path d="M11.15 4.55h1.7v2.05h-1.7z" fill="currentColor"></path>
+            <path d="m17.15 6.05 1.2-1.2a.8.8 0 0 1 1.13 0l.68.68a.8.8 0 0 1 0 1.13l-1.2 1.2-1.81-1.81Z" fill="currentColor"></path>
+            <circle cx="12" cy="14.1" r="8.05" fill="currentColor"></circle>
+            <path d="M12 14.1V8.85" stroke="#000000" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round"></path>
+            <circle cx="12" cy="14.1" r="1.05" fill="#000000" fill-opacity=".78"></circle>
           </svg>
           <span>Chronomètre</span>
         </div>
 
-        <!-- Minuteurs (SF Symbol: timer) -->
+        <!-- Minuteurs (timer) -->
         <div class="nav-tab">
-          <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="13" r="8.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-dasharray="43 8.5" stroke-dashoffset="-4"></circle>
-            <path d="M4.2 8.2l.4 3.4 3.2-1.1" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
-            <path d="M12 8.2v5l3.2 2" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"></path>
-            <rect x="9.6" y="1.8" width="4.8" height="1.7" rx="0.85" fill="currentColor"></rect>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9.55 2.1h4.9a.8.8 0 0 1 .8.8v.65a.8.8 0 0 1-.8.8h-4.9a.8.8 0 0 1-.8-.8V2.9a.8.8 0 0 1 .8-.8Z" fill="currentColor"></path>
+            <path d="M12 5.05a8.45 8.45 0 1 0 8.45 8.45" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            <path d="M18.1 6.35 20.7 8.9l-3.55.35" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M12 8.75v4.75l3.05 1.85" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
           <span>Minuteurs</span>
         </div>
